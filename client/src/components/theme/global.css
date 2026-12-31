@@ -1,0 +1,52 @@
+/* BharatCRM Design System — Color Tokens */
+
+:root {
+  /* Brand */
+  --color-brand-primary: #2563EB;
+  --color-brand-primary-dark: #1D4ED8;
+  --color-brand-primary-container: #DBEAFE;
+  --color-brand-primary-tint: #EEF2FF;
+
+  /* Neutrals & Surfaces */
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F1F5F9;
+  --color-background: #F8FAFC;
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+
+  /* Typography */
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #64748B;
+
+  /* Semantic Status */
+  --color-success: #16A34A;
+  --color-success-container: #DCFCE7;
+  --color-warning: #F59E0B;
+  --color-warning-container: #FEF3C7; /* Label cropped in screenshot — verify hex */
+  --color-danger: #DC2626;
+  --color-danger-container: #FEE2E2;
+}
+
+@theme inline {
+  /* Brand */
+  --color-primary-dark: var(--color-brand-primary-dark);
+  --color-primary-container: var(--color-brand-primary-container);
+  --color-primary-tint: var(--color-brand-primary-tint);
+
+  /* Neutrals & Surfaces */
+  --color-surface: var(--color-surface);
+  --color-surface-muted: var(--color-surface-muted);
+  --color-border-strong: var(--color-border-strong);
+
+  /* Typography */
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+
+  /* Semantic Status */
+  --color-success: var(--color-success);
+  --color-success-container: var(--color-success-container);
+  --color-warning: var(--color-warning);
+  --color-warning-container: var(--color-warning-container);
+  --color-danger: var(--color-danger);
+  --color-danger-container: var(--color-danger-container);
+}
