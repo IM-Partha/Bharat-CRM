@@ -18,6 +18,17 @@ const getEmployeesByOrg = async (organizationId) => {
   return result.rows;
 };
 
+// Get one employee's own profile/salary details (EMPLOYEE)
+const getEmployeeById = async (id, organizationId) => {
+  const result = await pool.query(
+    `SELECT ${SELECT_FIELDS}
+     FROM users
+     WHERE id = $1 AND organization_id = $2 AND role = 'EMPLOYEE'`,
+    [id, organizationId]
+  );
+  return result.rows[0] || null;
+};
+
 // Create a new employee in the organization
 const createEmployee = async (organizationId, data, hashedPassword) => {
   const result = await pool.query(
@@ -117,6 +128,7 @@ const deleteEmployeeById = async (id, organizationId) => {
 
 module.exports = {
   getEmployeesByOrg,
+  getEmployeeById,
   createEmployee,
   updateEmployeeById,
   deleteEmployeeById,

@@ -67,6 +67,7 @@ const employeeNavItems: NavItem[] = [
   { title: "My Leads", id: "my-leads", icon: UserPlus },
   { title: "Attendance", id: "my-attendance", icon: Clock },
   { title: "Leave", id: "my-leave", icon: CalendarOff },
+  { title: "Salary", id: "my-salary", icon: Wallet },
 ]
 
 interface AppSidebarProps {

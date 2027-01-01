@@ -3,10 +3,33 @@ const { redisClient } = require("../config/redis");
 const { findUserByEmail } = require("../models/authModel");
 const {
   getEmployeesByOrg,
+  getEmployeeById,
   createEmployee,
   updateEmployeeById,
   deleteEmployeeById,
 } = require("../models/employeeModel");
+
+// GET /api/employees/my-salary (EMPLOYEE)
+const getMySalary = async (req, res) => {
+  try {
+    const employee = await getEmployeeById(
+      req.user.id,
+      req.user.organization_id
+    );
+
+    if (!employee) {
+      return res.status(404).json({ message: "Employee record not found" });
+    }
+
+    res.status(200).json({
+      success: true,
+      salary: employee,
+    });
+  } catch (error) {
+    console.error(error.message);
+    res.status(500).json({ message: "Failed to load salary details" });
+  }
+};
 
 // GET /api/employees
 const getEmployees = async (req, res) => {
@@ -166,6 +189,7 @@ const deleteEmployee = async (req, res) => {
 };
 
 module.exports = {
+  getMySalary,
   getEmployees,
   addEmployee,
   editEmployee,

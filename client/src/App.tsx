@@ -8,6 +8,7 @@ import { SettingsPage } from "@/components/common/SettingsPage"
 import { EmployeeAttendance } from "@/components/employee/EmployeeAttendance"
 import { EmployeeDashboard } from "@/components/employee/EmployeeDashboard"
 import { EmployeeLeave } from "@/components/employee/EmployeeLeave"
+import { EmployeeSalary } from "@/components/employee/EmployeeSalary"
 import { Layout } from "@/components/layout/Layout"
 import { AttendanceTable } from "@/components/org-admin/AttendanceTable"
 import { EmployeesTable } from "@/components/org-admin/EmployeesTable"
@@ -127,7 +128,9 @@ function EmployeeHome() {
         ? "Attendance"
         : activePage === "my-leave"
           ? "Leave"
-          : "My Dashboard"
+          : activePage === "my-salary"
+            ? "Salary"
+            : "My Dashboard"
 
   return (
     <Layout
@@ -140,6 +143,8 @@ function EmployeeHome() {
         <EmployeeLeave />
       ) : activePage === "my-attendance" ? (
         <EmployeeAttendance />
+      ) : activePage === "my-salary" ? (
+        <EmployeeSalary />
       ) : (
         <EmployeeDashboard />
       )}
