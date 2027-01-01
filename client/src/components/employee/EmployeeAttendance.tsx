@@ -4,6 +4,14 @@ import { toast } from "sonner"
 import { CheckCircle2, Clock, LogIn, LogOut } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
 import { Skeleton } from "@/components/ui/skeleton"
 
 interface AttendanceRecord {
@@ -41,6 +49,7 @@ export function EmployeeAttendance() {
   const [records, setRecords] = useState<AttendanceRecord[]>([])
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
+  const [confirmCheckOutOpen, setConfirmCheckOutOpen] = useState(false)
 
   useEffect(() => {
     const fetchAttendance = async () => {
@@ -85,6 +94,7 @@ export function EmployeeAttendance() {
       setRecords((prev) =>
         prev.map((item) => (item.id === updated.id ? updated : item))
       )
+      setConfirmCheckOutOpen(false)
       toast.success("Checked out successfully")
     } catch (err: any) {
       toast.error(err.response?.data?.message || "Failed to check out")
@@ -155,7 +165,7 @@ export function EmployeeAttendance() {
             <Button
               variant="outline"
               disabled={loading || submitting || !hasCheckedIn || hasCheckedOut}
-              onClick={handleCheckOut}
+              onClick={() => setConfirmCheckOutOpen(true)}
               className="border-border text-text-primary hover:bg-surface-muted h-9 flex-1 rounded-lg sm:flex-none"
             >
               <LogOut className="size-4" />
@@ -276,6 +286,37 @@ export function EmployeeAttendance() {
           </table>
         </div>
       </div>
+
+      {/* Confirm Check Out Modal */}
+      <Dialog open={confirmCheckOutOpen} onOpenChange={setConfirmCheckOutOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Confirm Check Out</DialogTitle>
+            <DialogDescription>
+              Are you sure you want to check out for today? You won&apos;t be
+              able to check in again until tomorrow.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="gap-2 sm:gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              disabled={submitting}
+              onClick={() => setConfirmCheckOutOpen(false)}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              disabled={submitting}
+              onClick={handleCheckOut}
+              className="bg-primary hover:bg-primary-dark text-white"
+            >
+              {submitting ? "Checking Out..." : "Yes, Check Out"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
