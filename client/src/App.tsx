@@ -5,9 +5,11 @@ import { LoginPage } from "@/(auth)/Login"
 import { RegisterPage } from "@/(auth)/Register"
 import { ProfilePage } from "@/components/common/ProfilePage"
 import { SettingsPage } from "@/components/common/SettingsPage"
+import { EmployeeAttendance } from "@/components/employee/EmployeeAttendance"
 import { EmployeeDashboard } from "@/components/employee/EmployeeDashboard"
 import { EmployeeLeave } from "@/components/employee/EmployeeLeave"
 import { Layout } from "@/components/layout/Layout"
+import { AttendanceTable } from "@/components/org-admin/AttendanceTable"
 import { EmployeesTable } from "@/components/org-admin/EmployeesTable"
 import { LeadsTable } from "@/components/org-admin/LeadsTable"
 import { LeaveTable } from "@/components/org-admin/LeaveTable"
@@ -36,6 +38,7 @@ const orgAdminTitles: Record<string, string> = {
   tasks: "Tasks",
   activities: "Activities",
   employees: "Employees",
+  attendance: "Attendance",
   leave: "Leave",
   payroll: "Payroll",
   hire: "Hire",
@@ -89,6 +92,8 @@ function OrgAdminHome() {
         <LeadsTable />
       ) : activePage === "employees" ? (
         <EmployeesTable />
+      ) : activePage === "attendance" ? (
+        <AttendanceTable />
       ) : activePage === "leave" ? (
         <LeaveTable />
       ) : activePage === "payroll" ? (
@@ -118,9 +123,11 @@ function EmployeeHome() {
   const title =
     activePage === "my-leads"
       ? "My Leads"
-      : activePage === "my-leave"
-        ? "Leave"
-        : "My Dashboard"
+      : activePage === "my-attendance"
+        ? "Attendance"
+        : activePage === "my-leave"
+          ? "Leave"
+          : "My Dashboard"
 
   return (
     <Layout
@@ -129,7 +136,13 @@ function EmployeeHome() {
       onNavigate={setActivePage}
       role="EMPLOYEE"
     >
-      {activePage === "my-leave" ? <EmployeeLeave /> : <EmployeeDashboard />}
+      {activePage === "my-leave" ? (
+        <EmployeeLeave />
+      ) : activePage === "my-attendance" ? (
+        <EmployeeAttendance />
+      ) : (
+        <EmployeeDashboard />
+      )}
     </Layout>
   )
 }

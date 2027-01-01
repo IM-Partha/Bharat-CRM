@@ -15,6 +15,7 @@ const organizationRoutes = require("./src/routes/organizationRoutes");
 const employeeRoutes = require("./src/routes/employeeRoutes");
 const leadRoutes = require("./src/routes/leadRoutes");
 const leaveRoutes = require("./src/routes/leaveRoutes");
+const attendanceRoutes = require("./src/routes/attendanceRoutes");
 
 app.get("/ping", (req, res) => {
   res.send("pong");
@@ -25,6 +26,7 @@ app.use("/api/organizations", organizationRoutes);
 app.use("/api/employees", employeeRoutes);
 app.use("/api/leads", leadRoutes);
 app.use("/api/leaves", leaveRoutes);
+app.use("/api/attendance", attendanceRoutes);
 
 if (!process.env.VERCEL) {
   app.listen(process.env.PORT || 5000, async () => {

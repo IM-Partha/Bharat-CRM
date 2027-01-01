@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import axios from "axios"
 import { toast } from "sonner"
-import { Eye, Pencil, Search, Trash2, UserPlus } from "lucide-react"
+import { Copy, Eye, KeyRound, Pencil, Search, Trash2, UserPlus } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -355,6 +355,59 @@ export function EmployeesTable() {
                 value={formatSalary(viewEmployee.salary)}
                 className="sm:col-span-2"
               />
+
+              {/* Login Credentials (safe masked view + quick actions) */}
+              <div className="bg-surface-muted/50 border-border flex items-center justify-between gap-2 rounded-lg border px-3 py-2 sm:col-span-2">
+                <div className="min-w-0">
+                  <p className="text-text-secondary text-[11px] font-medium">
+                    Login ID (Email)
+                  </p>
+                  <p className="text-text-primary mt-0.5 truncate text-sm font-medium">
+                    {viewEmployee.email}
+                  </p>
+                </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    navigator.clipboard.writeText(viewEmployee.email)
+                    toast.success("Login ID copied")
+                  }}
+                  className="border-border h-8 shrink-0 gap-1 rounded-lg px-2.5 text-xs"
+                >
+                  <Copy className="size-3.5" />
+                  <span>Copy</span>
+                </Button>
+              </div>
+
+              <div className="bg-surface-muted/50 border-border flex items-center justify-between gap-2 rounded-lg border px-3 py-2 sm:col-span-2">
+                <div className="min-w-0">
+                  <p className="text-text-secondary text-[11px] font-medium">
+                    Password
+                  </p>
+                  <p className="text-text-primary mt-0.5 font-mono text-sm font-medium">
+                    ••••••••
+                  </p>
+                  <p className="text-text-secondary text-[10px]">
+                    Encrypted (bcrypt) — cannot be viewed, use Reset to set a new one
+                  </p>
+                </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    const emp = viewEmployee
+                    setViewEmployee(null)
+                    handleOpenEdit(emp)
+                  }}
+                  className="border-border text-primary hover:bg-primary-tint hover:text-primary h-8 shrink-0 gap-1 rounded-lg px-2.5 text-xs"
+                >
+                  <KeyRound className="size-3.5" />
+                  <span>Reset</span>
+                </Button>
+              </div>
             </div>
           )}
 

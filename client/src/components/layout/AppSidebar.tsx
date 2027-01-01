@@ -6,6 +6,7 @@ import {
   CalendarOff,
   CheckSquare,
   ChevronDown,
+  Clock,
   Contact,
   CreditCard,
   LayoutGrid,
@@ -55,6 +56,7 @@ const orgAdminNavItems: NavItem[] = [
 
 const employeeSubItems: NavItem[] = [
   { title: "All Employees", id: "employees", icon: Users },
+  { title: "Attendance", id: "attendance", icon: Clock },
   { title: "Leave", id: "leave", icon: CalendarOff },
   { title: "Payroll", id: "payroll", icon: Wallet },
   { title: "Hire", id: "hire", icon: UserCheck },
@@ -63,6 +65,7 @@ const employeeSubItems: NavItem[] = [
 const employeeNavItems: NavItem[] = [
   { title: "My Dashboard", id: "employee-dashboard", icon: LayoutGrid },
   { title: "My Leads", id: "my-leads", icon: UserPlus },
+  { title: "Attendance", id: "my-attendance", icon: Clock },
   { title: "Leave", id: "my-leave", icon: CalendarOff },
 ]
 
