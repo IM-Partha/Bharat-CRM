@@ -60,20 +60,21 @@ const upsertPayrollPayment = async ({
   paymentMode,
   status,
 }) => {
+  const paidAt = status === "Paid" ? new Date() : null;
   const result = await pool.query(
     `INSERT INTO payroll_payments
        (organization_id, employee_id, month, amount, payment_mode, status, paid_at)
      VALUES
-       ($1, $2, $3, $4, $5, $6, CASE WHEN $6 = 'Paid' THEN NOW() ELSE NULL END)
+       ($1, $2, $3, $4, $5, $6, $7)
      ON CONFLICT (employee_id, month)
      DO UPDATE SET
        amount = EXCLUDED.amount,
        payment_mode = EXCLUDED.payment_mode,
        status = EXCLUDED.status,
-       paid_at = CASE WHEN EXCLUDED.status = 'Paid' THEN NOW() ELSE NULL END,
+       paid_at = EXCLUDED.paid_at,
        updated_at = NOW()
      RETURNING id, employee_id, month, amount, payment_mode, status, paid_at`,
-    [organizationId, employeeId, month, amount, paymentMode, status]
+    [organizationId, employeeId, month, amount, paymentMode, status, paidAt]
   );
   return result.rows[0];
 };
