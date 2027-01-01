@@ -4,12 +4,12 @@ import { Provider } from "react-redux"
 import axios from "axios"
 
 import { Toaster } from "@/components/ui/sonner"
+import { API_BASE_URL } from "@/lib/api"
 import { store } from "@/store/store"
 import "./index.css"
 import App from "./App.tsx"
 
-// In production (Vercel), set VITE_API_URL to your deployed backend URL
-axios.defaults.baseURL = import.meta.env.VITE_API_URL || ""
+axios.defaults.baseURL = API_BASE_URL
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
