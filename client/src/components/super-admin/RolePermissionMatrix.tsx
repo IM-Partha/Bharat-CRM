@@ -348,10 +348,6 @@ export function RolePermissionMatrix() {
         <h2 className="text-text-primary text-2xl font-bold tracking-tight">
           Roles &amp; Permission Matrix
         </h2>
-        <p className="text-text-secondary mt-1 text-sm">
-          Multi-tenant access control reference for BharatCRM across
-          platform, organization, and employee roles.
-        </p>
       </div>
 
       {/* Role Summary Cards */}
@@ -376,9 +372,6 @@ export function RolePermissionMatrix() {
             <h3 className="text-text-primary mt-3 text-base font-semibold">
               {card.title}
             </h3>
-            <p className="text-text-secondary mt-1 text-xs leading-relaxed">
-              {card.description}
-            </p>
           </div>
         ))}
       </div>

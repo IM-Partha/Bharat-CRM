@@ -138,10 +138,6 @@ export function PlatformUsers() {
           <h2 className="text-text-primary text-2xl font-bold tracking-tight">
             Platform User Directory
           </h2>
-          <p className="text-text-secondary text-sm">
-            Manage Super Admins, Organization Admins, and Employees across 248
-            tenants.
-          </p>
         </div>
 
         <Button className="bg-primary hover:bg-primary-dark w-fit rounded-lg text-white">

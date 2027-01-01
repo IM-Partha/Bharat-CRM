@@ -64,10 +64,6 @@ export function RegisterForm({ onSubmit, onSwitchToLogin }: RegisterFormProps) {
         <h1 className="text-text-primary text-3xl font-bold tracking-tight">
           Create your account
         </h1>
-        <p className="text-text-secondary mt-2 text-sm leading-relaxed">
-          Set up your workspace to manage customers, track sales pipelines, and
-          issue GST invoices.
-        </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">

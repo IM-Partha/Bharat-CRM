@@ -142,9 +142,6 @@ export function OrganizationsTable() {
         <h2 className="text-text-primary text-2xl font-bold tracking-tight">
           Organizations
         </h2>
-        <p className="text-text-secondary text-sm">
-          Manage all registered organizations on BharatCRM.
-        </p>
       </div>
 
       {/* KPI Cards */}

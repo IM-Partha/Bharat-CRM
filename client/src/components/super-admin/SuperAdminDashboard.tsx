@@ -183,9 +183,6 @@ export function SuperAdminDashboard() {
           <h2 className="text-text-primary text-2xl font-bold tracking-tight">
             BharatCRM Platform Health
           </h2>
-          <p className="text-text-secondary text-sm">
-            Multi-company tenant metrics across India • 25/12/2026
-          </p>
         </div>
 
         <Button
@@ -284,9 +281,6 @@ export function SuperAdminDashboard() {
               <h3 className="text-text-primary text-base font-semibold">
                 Organization Growth
               </h3>
-              <p className="text-text-secondary text-xs">
-                Cumulative active companies onboarded across Q2–Q3 FY26
-              </p>
             </div>
             <span className="bg-surface-muted text-text-secondary shrink-0 rounded-full px-3 py-1 text-xs font-medium">
               Last 6 Months

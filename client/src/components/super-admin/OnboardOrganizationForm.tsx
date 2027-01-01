@@ -174,9 +174,6 @@ export function OnboardOrganizationForm({
             <h3 className="text-text-primary text-base font-semibold">
               1. Organization &amp; Tax Details
             </h3>
-            <p className="text-text-secondary mt-0.5 text-xs">
-              Legal entity name and Indian GSTIN / PAN identifiers for billing.
-            </p>
           </div>
 
           <div className="space-y-4">
@@ -292,10 +289,6 @@ export function OnboardOrganizationForm({
             <h3 className="text-text-primary text-base font-semibold">
               2. Registered Office Address
             </h3>
-            <p className="text-text-secondary mt-0.5 text-xs">
-              Determines intra-state (CGST/SGST) vs inter-state (IGST) tax
-              rules.
-            </p>
           </div>
 
           <div className="space-y-4">
@@ -379,10 +372,6 @@ export function OnboardOrganizationForm({
             <h3 className="text-text-primary text-base font-semibold">
               3. Primary Organization Admin (ORG_ADMIN)
             </h3>
-            <p className="text-text-secondary mt-0.5 text-xs">
-              This user receives full company workspace permissions and invites
-              team members.
-            </p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3">

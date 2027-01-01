@@ -77,19 +77,19 @@ export function EmployeeSalary() {
   return (
     <div className="space-y-4">
       {/* KPI Cards */}
-      <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
-        <div className="bg-surface border-border rounded-xl border p-4 shadow-xs">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4">
+        <div className="bg-surface border-border rounded-xl border p-3 shadow-xs sm:p-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-text-secondary text-xs font-medium">
+            <span className="text-text-secondary truncate text-xs font-medium">
               Monthly Salary
             </span>
-            <span className="bg-primary-tint text-primary flex size-8 items-center justify-center rounded-lg">
+            <span className="bg-primary-tint text-primary hidden size-8 items-center justify-center rounded-lg sm:flex">
               <IndianRupee className="size-4" />
             </span>
           </div>
-          <p className="text-text-primary mt-2 text-2xl font-bold tracking-tight">
+          <p className="text-text-primary mt-1 text-lg font-bold tracking-tight sm:mt-2 sm:text-2xl">
             {loading ? (
-              <Skeleton className="h-8 w-28" />
+              <Skeleton className="h-7 w-24 sm:h-8 sm:w-28" />
             ) : monthlySalary > 0 ? (
               formatINR(monthlySalary)
             ) : (
@@ -98,18 +98,18 @@ export function EmployeeSalary() {
           </p>
         </div>
 
-        <div className="bg-surface border-border rounded-xl border p-4 shadow-xs">
+        <div className="bg-surface border-border rounded-xl border p-3 shadow-xs sm:p-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-text-secondary text-xs font-medium">
+            <span className="text-text-secondary truncate text-xs font-medium">
               Annual Package
             </span>
-            <span className="bg-success-container text-success flex size-8 items-center justify-center rounded-lg">
+            <span className="bg-success-container text-success hidden size-8 items-center justify-center rounded-lg sm:flex">
               <Wallet className="size-4" />
             </span>
           </div>
-          <p className="text-text-primary mt-2 text-2xl font-bold tracking-tight">
+          <p className="text-text-primary mt-1 text-lg font-bold tracking-tight sm:mt-2 sm:text-2xl">
             {loading ? (
-              <Skeleton className="h-8 w-32" />
+              <Skeleton className="h-7 w-24 sm:h-8 sm:w-32" />
             ) : annualSalary > 0 ? (
               formatINR(annualSalary)
             ) : (
@@ -118,18 +118,18 @@ export function EmployeeSalary() {
           </p>
         </div>
 
-        <div className="bg-surface border-border rounded-xl border p-4 shadow-xs">
+        <div className="bg-surface border-border col-span-2 flex items-center justify-between rounded-xl border p-3 shadow-xs sm:col-span-1 sm:block sm:p-4">
           <div className="flex items-center justify-between gap-2">
             <span className="text-text-secondary text-xs font-medium">
               Joining Date
             </span>
-            <span className="bg-warning-container text-warning flex size-8 items-center justify-center rounded-lg">
+            <span className="bg-warning-container text-warning hidden size-8 items-center justify-center rounded-lg sm:flex">
               <Calendar className="size-4" />
             </span>
           </div>
-          <p className="text-text-primary mt-2 text-2xl font-bold tracking-tight">
+          <p className="text-text-primary text-sm font-bold tracking-tight sm:mt-2 sm:text-2xl">
             {loading ? (
-              <Skeleton className="h-8 w-28" />
+              <Skeleton className="h-5 w-24 sm:h-8 sm:w-28" />
             ) : (
               formatDate(details?.joining_date)
             )}
@@ -138,43 +138,48 @@ export function EmployeeSalary() {
       </div>
 
       {/* Compensation Details */}
-      <div className="bg-surface border-border rounded-xl border p-4 shadow-xs sm:p-5">
-        <h3 className="text-text-primary text-base font-semibold">
+      <div className="bg-surface border-border rounded-xl border p-3.5 shadow-xs sm:p-5">
+        <h3 className="text-text-primary text-sm font-semibold sm:text-base">
           Salary Details
         </h3>
-        <p className="text-text-secondary mt-0.5 text-xs">
-          Your current employment and compensation information.
-        </p>
 
         {loading ? (
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="mt-3 grid grid-cols-2 gap-2.5 sm:mt-4 sm:gap-3">
             {Array.from({ length: 4 }).map((_, i) => (
-              <Skeleton key={i} className="h-16 w-full rounded-lg" />
+              <Skeleton key={i} className="h-14 w-full rounded-lg sm:h-16" />
             ))}
           </div>
         ) : (
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <div className="border-border bg-surface-muted/40 rounded-lg border p-3">
-              <p className="text-text-secondary text-xs">Employee Name</p>
-              <p className="text-text-primary mt-1 text-sm font-semibold">
+          <div className="mt-3 grid grid-cols-2 gap-2.5 sm:mt-4 sm:gap-3">
+            <div className="border-border bg-surface-muted/40 rounded-lg border p-2.5 sm:p-3">
+              <p className="text-text-secondary text-[11px] sm:text-xs">
+                Employee Name
+              </p>
+              <p className="text-text-primary mt-0.5 truncate text-xs font-semibold sm:mt-1 sm:text-sm">
                 {details?.name || "—"}
               </p>
             </div>
-            <div className="border-border bg-surface-muted/40 rounded-lg border p-3">
-              <p className="text-text-secondary text-xs">Employment Type</p>
-              <p className="text-text-primary mt-1 text-sm font-semibold">
+            <div className="border-border bg-surface-muted/40 rounded-lg border p-2.5 sm:p-3">
+              <p className="text-text-secondary text-[11px] sm:text-xs">
+                Employment Type
+              </p>
+              <p className="text-text-primary mt-0.5 truncate text-xs font-semibold sm:mt-1 sm:text-sm">
                 {details?.employment_type || "—"}
               </p>
             </div>
-            <div className="border-border bg-surface-muted/40 rounded-lg border p-3">
-              <p className="text-text-secondary text-xs">Department</p>
-              <p className="text-text-primary mt-1 text-sm font-semibold">
+            <div className="border-border bg-surface-muted/40 rounded-lg border p-2.5 sm:p-3">
+              <p className="text-text-secondary text-[11px] sm:text-xs">
+                Department
+              </p>
+              <p className="text-text-primary mt-0.5 truncate text-xs font-semibold sm:mt-1 sm:text-sm">
                 {details?.department || "—"}
               </p>
             </div>
-            <div className="border-border bg-surface-muted/40 rounded-lg border p-3">
-              <p className="text-text-secondary text-xs">Designation</p>
-              <p className="text-text-primary mt-1 text-sm font-semibold">
+            <div className="border-border bg-surface-muted/40 rounded-lg border p-2.5 sm:p-3">
+              <p className="text-text-secondary text-[11px] sm:text-xs">
+                Designation
+              </p>
+              <p className="text-text-primary mt-0.5 truncate text-xs font-semibold sm:mt-1 sm:text-sm">
                 {details?.designation || "—"}
               </p>
             </div>
@@ -188,9 +193,6 @@ export function EmployeeSalary() {
           <h3 className="text-text-primary text-base font-semibold">
             Salary Payment History
           </h3>
-          <p className="text-text-secondary text-xs">
-            Payment date, amount, mode, and status updated by your admin.
-          </p>
         </div>
 
         {/* Mobile Card List */}

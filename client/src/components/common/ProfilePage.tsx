@@ -127,11 +127,6 @@ export function ProfilePage() {
           <h3 className="text-text-primary text-base font-semibold">
             Personal Information
           </h3>
-          <p className="text-text-secondary mt-0.5 text-xs">
-            {isEmployee
-              ? "View-only. Contact your Organization Admin to update your profile details."
-              : "Update your display name and email address."}
-          </p>
         </div>
 
         <form onSubmit={handleSave} className="space-y-4">

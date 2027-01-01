@@ -111,9 +111,11 @@ export function AppSidebar({
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" onClick={() => handleNavigate(homeId)}>
-              <div className="bg-primary text-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
-                <LayoutGrid className="size-4" />
-              </div>
+              <img
+                src="/logo-icon.jpg"
+                alt="BharatCRM"
+                className="size-8 shrink-0 rounded-lg object-contain"
+              />
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-semibold">BharatCRM</span>
               </div>

@@ -62,10 +62,6 @@ export function LoginForm({
         <h1 className="text-text-primary text-3xl font-bold tracking-tight">
           Welcome back
         </h1>
-        <p className="text-text-secondary mt-2 text-sm leading-relaxed">
-          Sign in to manage customers, track sales pipelines, and issue GST
-          invoices.
-        </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">

@@ -133,9 +133,6 @@ export function EmployeeLeave() {
             <h3 className="text-text-primary text-base font-semibold">
               My Leave Requests
             </h3>
-            <p className="text-text-secondary text-xs">
-              Apply for leave and track approval status.
-            </p>
           </div>
           <Button
             onClick={openAddModal}

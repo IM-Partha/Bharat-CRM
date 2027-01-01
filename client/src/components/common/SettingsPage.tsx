@@ -98,9 +98,6 @@ export function SettingsPage() {
               <h3 className="text-text-primary text-base font-semibold">
                 Organization Settings
               </h3>
-              <p className="text-text-secondary text-xs">
-                Update your company contact details.
-              </p>
             </div>
           </div>
 
@@ -171,11 +168,6 @@ export function SettingsPage() {
             <h3 className="text-text-primary text-base font-semibold">
               Security &amp; Password
             </h3>
-            <p className="text-text-secondary text-xs">
-              {isEmployee
-                ? "Password can only be changed by your Organization Admin."
-                : "Keep your account secure with a strong password."}
-            </p>
           </div>
         </div>
 
@@ -254,9 +246,6 @@ export function SettingsPage() {
             <h3 className="text-text-primary text-base font-semibold">
               Notification Preferences
             </h3>
-            <p className="text-text-secondary text-xs">
-              Choose how you want to receive updates.
-            </p>
           </div>
         </div>
 

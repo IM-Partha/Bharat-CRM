@@ -115,9 +115,6 @@ export function EmployeeDashboard() {
           <h3 className="text-text-primary text-base font-semibold">
             My Assigned Leads
           </h3>
-          <p className="text-text-secondary text-xs">
-            Only leads assigned to your account are shown here.
-          </p>
         </div>
 
         {/* Mobile Card View (no horizontal scroll) */}

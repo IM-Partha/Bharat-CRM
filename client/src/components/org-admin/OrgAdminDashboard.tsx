@@ -267,9 +267,6 @@ export function OrgAdminDashboard() {
               <h3 className="text-text-primary text-base font-semibold">
                 Monthly Sales Revenue (INR)
               </h3>
-              <p className="text-text-secondary text-xs">
-                Closed-won invoice totals from Apr 2026 to Dec 2026
-              </p>
             </div>
             <span className="bg-surface-muted border-border text-text-secondary shrink-0 rounded-full border px-3 py-1 text-xs font-medium">
               FY 2026–27
@@ -283,9 +280,6 @@ export function OrgAdminDashboard() {
             <h3 className="text-text-primary text-base font-semibold">
               Lead Sources
             </h3>
-            <p className="text-text-secondary text-xs">
-              Distribution across 1,284 active leads
-            </p>
           </div>
           <LeadSourcesDonut />
         </div>

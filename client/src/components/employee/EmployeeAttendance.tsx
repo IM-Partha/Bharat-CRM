@@ -181,9 +181,6 @@ export function EmployeeAttendance() {
           <h3 className="text-text-primary text-base font-semibold">
             Attendance History
           </h3>
-          <p className="text-text-secondary text-xs">
-            Your daily check-in and check-out records.
-          </p>
         </div>
 
         {/* Mobile Card List */}
