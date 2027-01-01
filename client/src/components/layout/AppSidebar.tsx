@@ -27,6 +27,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
+  useSidebar,
 } from "@/components/ui/sidebar"
 
 export type NavItem = {
@@ -95,13 +96,21 @@ export function AppSidebar({
         : "dashboard"
   const isEmployeeSection = employeeSubItems.some((item) => item.id === activePage)
   const [employeesOpen, setEmployeesOpen] = useState(isEmployeeSection)
+  const { isMobile, setOpenMobile } = useSidebar()
+
+  const handleNavigate = (pageId: string) => {
+    onNavigate(pageId)
+    if (isMobile) {
+      setOpenMobile(false)
+    }
+  }
 
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" onClick={() => onNavigate(homeId)}>
+            <SidebarMenuButton size="lg" onClick={() => handleNavigate(homeId)}>
               <div className="bg-primary text-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg">
                 <LayoutGrid className="size-4" />
               </div>
@@ -122,7 +131,7 @@ export function AppSidebar({
                   <SidebarMenuButton
                     isActive={activePage === item.id}
                     tooltip={item.title}
-                    onClick={() => onNavigate(item.id)}
+                    onClick={() => handleNavigate(item.id)}
                   >
                     <item.icon />
                     <span>{item.title}</span>
@@ -153,7 +162,7 @@ export function AppSidebar({
                         <li key={sub.id}>
                           <button
                             type="button"
-                            onClick={() => onNavigate(sub.id)}
+                            onClick={() => handleNavigate(sub.id)}
                             className={
                               activePage === sub.id
                                 ? "bg-sidebar-accent text-sidebar-accent-foreground flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-sm font-medium"

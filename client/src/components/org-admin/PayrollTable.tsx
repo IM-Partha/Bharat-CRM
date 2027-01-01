@@ -15,6 +15,10 @@ interface PayrollEmployee {
   designation?: string | null
   employment_type?: string | null
   salary?: number | string | null
+  payment_mode?: PaymentMethod
+  status?: "Paid" | "Pending"
+  paid_at?: string | null
+  month?: string
 }
 
 const paymentMethods = ["UPI", "Cheque", "NEFT"] as const
@@ -26,9 +30,10 @@ const formatINR = (amount: number) =>
 export function PayrollTable() {
   const token = localStorage.getItem("token")
   const [employees, setEmployees] = useState<PayrollEmployee[]>([])
+  const [month, setMonth] = useState("")
   const [loading, setLoading] = useState(true)
+  const [updatingId, setUpdatingId] = useState<string | null>(null)
   const [search, setSearch] = useState("")
-  const [paidIds, setPaidIds] = useState<Record<string, boolean>>({})
   const [methods, setMethods] = useState<Record<string, PaymentMethod>>({})
 
   useEffect(() => {
@@ -38,11 +43,21 @@ export function PayrollTable() {
     }
 
     axios
-      .get("/api/employees", {
+      .get("/api/payroll", {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => {
-        setEmployees(res.data.employees || [])
+        const list: PayrollEmployee[] = res.data.employees || []
+        setEmployees(list)
+        setMonth(res.data.month || "")
+        const initialMethods: Record<string, PaymentMethod> = {}
+        list.forEach((emp) => {
+          initialMethods[emp.id] =
+            emp.payment_mode && paymentMethods.includes(emp.payment_mode)
+              ? emp.payment_mode
+              : "UPI"
+        })
+        setMethods(initialMethods)
       })
       .catch((err) => {
         toast.error(err.response?.data?.message || "Failed to load payroll")
@@ -52,15 +67,47 @@ export function PayrollTable() {
       })
   }, [token])
 
-  const togglePaid = (emp: PayrollEmployee) => {
-    const next = !paidIds[emp.id]
-    const method = methods[emp.id] || "UPI"
-    setPaidIds((prev) => ({ ...prev, [emp.id]: next }))
-    toast.success(
-      next
-        ? `Marked ${emp.name}'s salary as Paid via ${method}`
-        : `Marked ${emp.name}'s salary as Pending`
-    )
+  const togglePaid = async (emp: PayrollEmployee) => {
+    const isPaid = emp.status === "Paid"
+    const nextStatus: "Paid" | "Pending" = isPaid ? "Pending" : "Paid"
+    const paymentMode: PaymentMethod = methods[emp.id] || "UPI"
+
+    try {
+      setUpdatingId(emp.id)
+      const res = await axios.post(
+        "/api/payroll/pay",
+        {
+          employeeId: emp.id,
+          paymentMode,
+          status: nextStatus,
+          month: month || undefined,
+        },
+        { headers: { Authorization: `Bearer ${token}` } }
+      )
+      const saved = res.data.payment
+      setEmployees((prev) =>
+        prev.map((item) =>
+          item.id === emp.id
+            ? {
+                ...item,
+                status: saved.status,
+                payment_mode: saved.payment_mode,
+                paid_at: saved.paid_at,
+              }
+            : item
+        )
+      )
+      toast.success(
+        res.data.message ||
+          `Marked ${emp.name}'s salary as ${nextStatus}`
+      )
+    } catch (err: any) {
+      toast.error(
+        err.response?.data?.message || "Failed to update salary status"
+      )
+    } finally {
+      setUpdatingId(null)
+    }
   }
 
   const filtered = employees.filter((emp) => {
@@ -76,7 +123,7 @@ export function PayrollTable() {
     (sum, emp) => sum + (Number(emp.salary) || 0),
     0
   )
-  const paidCount = employees.filter((emp) => paidIds[emp.id]).length
+  const paidCount = employees.filter((emp) => emp.status === "Paid").length
 
   return (
     <div className="space-y-6">
@@ -189,7 +236,8 @@ export function PayrollTable() {
 
               {!loading &&
                 filtered.map((emp) => {
-                  const isPaid = !!paidIds[emp.id]
+                  const isPaid = emp.status === "Paid"
+                  const isUpdating = updatingId === emp.id
                   const salary = Number(emp.salary) || 0
                   return (
                     <tr key={emp.id} className="hover:bg-surface-muted/40">
@@ -250,6 +298,7 @@ export function PayrollTable() {
                         <Button
                           variant="outline"
                           size="sm"
+                          disabled={isUpdating}
                           onClick={() => togglePaid(emp)}
                           className={
                             isPaid
@@ -257,7 +306,11 @@ export function PayrollTable() {
                               : "border-border text-success hover:bg-success-container hover:text-success h-8 rounded-lg px-3 text-xs font-medium"
                           }
                         >
-                          {isPaid ? "Mark Pending" : "Mark Paid"}
+                          {isUpdating
+                            ? "Saving..."
+                            : isPaid
+                              ? "Mark Pending"
+                              : "Mark Paid"}
                         </Button>
                       </td>
                     </tr>
